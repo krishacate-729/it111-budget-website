@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step-by-step budgeting in Google Sheets or Excel: setting up the sheet, basic formulas, and charts.">
+  <title>Build a Budget in Google Sheets or Excel | Main Content</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <p class="site-name">Budget Basics: Google Sheets and Excel</p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="content.html" aria-current="page">Build a Budget</a></li>
+          <li><a href="resources.html">Tips and References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Build a budget, one step at a time</h1>
+    <p class="lead">We will use one sample month for a college student who receives an allowance and earns from a part-time job. Every number below is made up so you can follow along safely. Use your own figures when you build your own sheet.</p>
+
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">1. Set up the transaction sheet</h2>
+      <p>Start with one row for headings and one row for each transaction. Use the same column names every time so your formulas stay simple.</p>
+      <ul>
+        <li><strong>Date:</strong> when the money moved.</li>
+        <li><strong>Category:</strong> a short, consistent label such as Food, Transport, or School.</li>
+        <li><strong>Description:</strong> a note about what it was.</li>
+        <li><strong>Type:</strong> Income or Expense.</li>
+        <li><strong>Amount:</strong> the value in pesos, always entered as a positive number.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table class="sheet">
+          <caption>Sample transactions for November. Row 1 holds the headings, so data starts at row 2.</caption>
+          <thead>
+            <tr class="letters" aria-hidden="true">
+              <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+            </tr>
+            <tr>
+              <th>1</th><th>Date</th><th>Category</th><th>Description</th><th>Type</th><th class="num">Amount (PHP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Nov 1</td><td>Allowance</td><td>Monthly allowance</td><td>Income</td><td class="num">6,000</td></tr>
+            <tr><td>Nov 3</td><td>Food</td><td>Groceries</td><td>Expense</td><td class="num">1,400</td></tr>
+            <tr><td>Nov 5</td><td>Transport</td><td>Jeepney fare</td><td>Expense</td><td class="num">700</td></tr>
+            <tr><td>Nov 7</td><td>School</td><td>Printing and supplies</td><td>Expense</td><td class="num">1,200</td></tr>
+            <tr><td>Nov 10</td><td>Food</td><td>Lunch at the canteen</td><td>Expense</td><td class="num">900</td></tr>
+            <tr><td>Nov 12</td><td>Load and internet</td><td>Mobile data load</td><td>Expense</td><td class="num">800</td></tr>
+            <tr><td>Nov 15</td><td>Part-time job</td><td>Weekend shifts</td><td>Income</td><td class="num">4,000</td></tr>
+            <tr><td>Nov 18</td><td>Transport</td><td>Ride-hailing</td><td>Expense</td><td class="num">800</td></tr>
+            <tr><td>Nov 20</td><td>Food</td><td>Dinner with friends</td><td>Expense</td><td class="num">900</td></tr>
+            <tr><td>Nov 22</td><td>Leisure</td><td>Movie</td><td>Expense</td><td class="num">900</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section aria-labelledby="formulas-title">
+      <h2 id="formulas-title">2. Learn four basic formulas</h2>
+      <p>Every formula starts with an equals sign (<code>=</code>). It works the same way in Google Sheets and Excel.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>The four formulas used in this budget.</caption>
+          <thead>
+            <tr><th>Formula</th><th>What it does</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SUM</code></td><td>Adds a range of numbers.</td><td><code>=SUM(E2:E5)</code> adds the amounts in cells E2 to E5.</td></tr>
+            <tr><td><code>AVERAGE</code></td><td>Finds the mean of a range.</td><td><code>=AVERAGE(E3:E5)</code> gives the typical amount in that range.</td></tr>
+            <tr><td><code>SUMIF</code></td><td>Adds only the cells that meet a condition.</td><td><code>=SUMIF(B2:B11,"Food",E2:E11)</code> adds only the Food rows.</td></tr>
+            <tr><td><code>IF</code></td><td>Shows one result if a test is true and another if it is false.</td><td><code>=IF(H4&lt;0,"Over budget","Within budget")</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Tip:</strong> Text inside a formula, such as "Food", must be written in straight double quotation marks and must match the text in your sheet exactly.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">3. Add up income, expenses, and balance</h2>
+      <p>Put a summary next to your transactions, in columns G and H. Column D holds the Type and column E holds the Amount, so the formulas look at those two columns. Total income is in cell H2, total expenses in H3, and the balance in H4. The balance is what remains after you subtract expenses from income.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Summary for November. Results are calculated from the sample transactions above.</caption>
+          <thead>
+            <tr><th>Item</th><th>Formula</th><th class="num">Result (PHP)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Total income</td><td><code>=SUMIF(D2:D11,"Income",E2:E11)</code></td><td class="num">10,000</td></tr>
+            <tr><td>Total expenses</td><td><code>=SUMIF(D2:D11,"Expense",E2:E11)</code></td><td class="num">7,600</td></tr>
+            <tr class="total"><td>Balance</td><td><code>=H2-H3</code> (income minus expenses, using the two totals above it)</td><td class="num">2,400</td></tr>
+            <tr><td>Food total</td><td><code>=SUMIF(B2:B11,"Food",E2:E11)</code></td><td class="num">3,200</td></tr>
+            <tr><td>Average expense</td><td><code>=AVERAGEIF(D2:D11,"Expense",E2:E11)</code></td><td class="num">950</td></tr>
+            <tr><td>Budget status</td><td><code>=IF(H4&lt;0,"Over budget","Within budget")</code></td><td class="num">Within budget</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The student spent PHP 7,600 of PHP 10,000 and kept PHP 2,400. Food is the biggest expense, which is useful to know if the goal is to save more next month.</p>
+    </section>
+
+    <section aria-labelledby="charts-title">
+      <h2 id="charts-title">4. Turn the numbers into charts</h2>
+      <p>Charts make patterns easier to see. In both programs, select your summary cells, open the <strong>Insert</strong> menu, and choose <strong>Chart</strong>. Then pick the chart type.</p>
+
+      <figure>
+        <img src="images/expenses-pie-chart.svg" alt="Pie chart of PHP 7,600 in November expenses: Food 42.1 percent, Transport 19.7 percent, School 15.8 percent, Leisure 11.8 percent, and Load and internet 10.5 percent." width="640" height="300">
+        <figcaption>A pie chart shows how total spending is divided among categories. Chart created by the author from the sample data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/income-vs-expenses.svg" alt="Bar chart comparing income of PHP 10,000, expenses of PHP 7,600, and a balance of PHP 2,400." width="640" height="300">
+        <figcaption>A bar chart compares income, expenses, and balance. Chart created by the author from the sample data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/my-budget-sheet.jpg" alt="Screenshot of my sample budget in Excel. On the left is the transaction table with ten rows. Beside it is the summary showing total income of 10,000, total expenses of 7,600, a balance of 2,400, and a Within budget status. On the right are a pie chart of spending by category and a bar chart of income, expenses, and balance." width="1192" height="564">
+        <figcaption>My own sample budget in Excel, showing the transactions, the summary, and both charts together.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-title">
+      <h2 id="try-title">5. Try it yourself</h2>
+      <ol class="steps">
+        <li>Open a blank Google Sheet or Excel workbook.</li>
+        <li>Type the headings in row 1: Date, Category, Description, Type, Amount.</li>
+        <li>Enter at least ten sample transactions, including some income.</li>
+        <li>Add a summary area and write the <code>SUMIF</code> formulas for income and expenses.</li>
+        <li>Calculate the balance by subtracting expenses from income.</li>
+        <li>Select your category totals and insert a pie chart.</li>
+        <li>Save your file and check that every number matches your own addition.</li>
+      </ol>
+      <a class="next-link" href="resources.html">See tips and references</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p><strong>IT 111 Final Project:</strong> Google Sheets or Excel for Basic Budgeting and Expense Tracking</p>
+      <p>Created by: Krisha Cate M. Tubo | Section: BSIS 1-F</p>
+      <p>All amounts and examples are sample data. Charts were created by the author.</p>
+    </div>
+  </footer>
+</body>
+</html>

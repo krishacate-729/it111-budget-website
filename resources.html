@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Budgeting tips, a Google Sheets and Excel comparison, common mistakes, and references.">
+  <title>Tips and References | Budget Basics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <p class="site-name">Budget Basics: Google Sheets and Excel</p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="content.html">Build a Budget</a></li>
+          <li><a href="resources.html" aria-current="page">Tips and References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Tips, comparison, and references</h1>
+    <p class="lead">Good habits keep a budget accurate. This page also compares the two programs and lists the sources used for this website.</p>
+
+    <section aria-labelledby="tips-title">
+      <h2 id="tips-title">Best practices</h2>
+      <ul>
+        <li><strong>Use the same categories every time.</strong> "Food" and "food " are different to a formula. Pick a short list and stick to it.</li>
+        <li><strong>Record spending often.</strong> Updating once a week is easier than remembering a whole month.</li>
+        <li><strong>Enter amounts as positive numbers.</strong> Let the Type column decide whether it is income or an expense.</li>
+        <li><strong>Back up your file.</strong> Google Sheets saves online automatically. For Excel, keep a copy in cloud storage or on a flash drive.</li>
+        <li><strong>Protect your privacy.</strong> Do not put passwords, account numbers, or card numbers in your spreadsheet. If you share the file, share only with people who need it.</li>
+        <li><strong>Review at month end.</strong> Look at your biggest category and decide whether it matches your priorities.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="compare-title">
+      <h2 id="compare-title">Google Sheets and Excel compared</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>General differences. Features and pricing can change, so check each provider for current details.</caption>
+          <thead>
+            <tr><th>Feature</th><th>Google Sheets</th><th>Microsoft Excel</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cost</th><td>Free with a Google account.</td><td>Free web version with a Microsoft account; full desktop app needs a license or subscription.</td></tr>
+            <tr><th scope="row">Where it runs</th><td>Web browser and mobile app.</td><td>Desktop app, web, and mobile app.</td></tr>
+            <tr><th scope="row">Saving</th><td>Saves automatically to Google Drive.</td><td>Saves to your computer or to OneDrive.</td></tr>
+            <tr><th scope="row">Sharing</th><td>Share by link or email; several people can edit at once.</td><td>Sharing is available through OneDrive and Microsoft 365.</td></tr>
+            <tr><th scope="row">Offline use</th><td>Possible after turning on offline mode.</td><td>Works offline in the desktop app.</td></tr>
+            <tr><th scope="row">Large or complex data</th><td>Good for everyday tasks.</td><td>Stronger for very large data sets and advanced tools.</td></tr>
+            <tr><th scope="row">Formulas in this guide</th><td>SUM, AVERAGE, SUMIF, AVERAGEIF, IF all supported.</td><td>SUM, AVERAGE, SUMIF, AVERAGEIF, IF all supported.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For a student budget, either one works well. Choose Google Sheets if you want free sharing and automatic saving, or Excel if you already have it installed.</p>
+    </section>
+
+    <section aria-labelledby="mistakes-title">
+      <h2 id="mistakes-title">Common mistakes to avoid</h2>
+      <ul>
+        <li><strong>Mixing text and numbers in the Amount column.</strong> Typing "PHP 500" makes it text, so formulas cannot add it. Type only the number.</li>
+        <li><strong>Selecting the wrong range.</strong> If you add new rows, update your formula ranges or the totals will miss them.</li>
+        <li><strong>Misspelling a category.</strong> A typo in "Transport" means <code>SUMIF</code> will skip that row.</li>
+        <li><strong>Forgetting income.</strong> A budget with only expenses cannot show your balance.</li>
+        <li><strong>Never checking the result.</strong> Add a few rows by hand to confirm the sheet's totals are right.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul class="references">
+        <li>Google. (n.d.). <em>Google Docs Editors Help: Get started with Google Sheets.</em> <a href="https://support.google.com/docs/">https://support.google.com/docs/</a></li>
+        <li>Microsoft. (n.d.). <em>Excel help and learning.</em> Microsoft Support. <a href="https://support.microsoft.com/excel">https://support.microsoft.com/excel</a></li>
+      </ul>
+      <p><em>Before submitting, open each link, confirm it works, and add the date you accessed it. Add any other source you use.</em></p>
+
+      <h3>Image credits</h3>
+      <p>The pie chart and bar chart on the Build a Budget page were created by the author using sample data. No third-party images are used on this website.</p>
+
+      <h3>AI use disclosure</h3>
+      <p>AI tools were used to help plan and draft this website. The author checked the content and can explain the code. Full details are in the AI Usage Declaration submitted with this project.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p><strong>IT 111 Final Project:</strong> Google Sheets or Excel for Basic Budgeting and Expense Tracking</p>
+      <p>Created by: Krisha Cate M. Tubo | Section: BSIS 1-F</p>
+      <p>All amounts and examples are sample data. Charts were created by the author.</p>
+    </div>
+  </footer>
+</body>
+</html>
